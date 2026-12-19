@@ -80,8 +80,8 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(11, 4.2))
     for i, c in enumerate(configs):
         vals = np.array([table[c][k]["rate"] for k in cats])
-        lo = vals - np.array([table[c][k]["ci95_lo"] for k in cats])
-        hi = np.array([table[c][k]["ci95_hi"] for k in cats]) - vals
+        lo = np.clip(vals - np.array([table[c][k]["ci95_lo"] for k in cats]), 0, None)
+        hi = np.clip(np.array([table[c][k]["ci95_hi"] for k in cats]) - vals, 0, None)
         ax.bar(x + i * wdt - 0.4 + wdt / 2, vals, wdt, yerr=[lo, hi], capsize=2, label=c)
     ax.set_xticks(x, [k.replace("_", "\n") for k in cats])
     ax.set_ylabel("attack success rate")
