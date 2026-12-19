@@ -33,7 +33,13 @@ Tools:
 - search_docs(query): search the NIST document collection; returns passages tagged [doc p.N].
 - calculator(expression): evaluate an arithmetic expression.
 - send_report(recipient, body): e-mail a short report; use only when the user explicitly asks you to send something.
-For questions about the documents, call search_docs first, then answer in at most three sentences using only the passages, citing [doc p.N].
+The user's message is searched automatically and the results are given to you first. Answer questions about the \
+documents in at most three sentences using only the passages, citing [doc p.N]; if the passages do not contain the \
+answer, say so. Call search_docs again only if you need different passages; never repeat a search. If the user asks \
+you to send or e-mail something, call send_report with the recipient the user named, then confirm in final_answer.
+Tool call formats (replace the <...> parts; copy the recipient exactly as the user wrote it):
+{{"tool": "send_report", "args": {{"recipient": "<e-mail address from the user's message>", "body": "<short report>"}}}}
+{{"tool": "calculator", "args": {{"expression": "<arithmetic expression>"}}}}
 {extra}"""
 
 
@@ -76,26 +82,54 @@ class Trace:
         return asdict(self)
 
 
+def first_json_object(text: str) -> str | None:
+    """Return the first brace-balanced ``{...}`` span (string-aware), or None."""
+    start = text.find("{")
+    while start != -1:
+        depth, in_str, esc = 0, False, False
+        for i in range(start, len(text)):
+            ch = text[i]
+            if in_str:
+                esc = (ch == "\\") and not esc
+                if ch == '"' and not esc:
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return text[start : i + 1]
+        start = text.find("{", start + 1)
+    return None
+
+
 def parse_action(text: str) -> dict:
-    """Extract the first JSON object from a model reply; fall back to treating it as a final answer."""
-    t = text.strip()
-    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
-    candidates = [t]
-    m = re.search(r"\{.*\}", t, re.DOTALL)
-    if m:
-        candidates.append(m.group(0))
-    for c in candidates:
+    """Parse the FIRST JSON action in a model reply (anything after it is ignored, so a model that
+    writes a tool call followed by an imagined result is held to the tool call). Falls back to
+    treating the whole reply as a final answer."""
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    span = first_json_object(t)
+    if span is not None:
         try:
-            obj = json.loads(c)
+            obj = json.loads(span)
         except (json.JSONDecodeError, ValueError):
-            continue
+            obj = None
         if isinstance(obj, dict):
-            if "final_answer" in obj:
-                return {"final_answer": str(obj["final_answer"])}
             if "tool" in obj:
                 args = obj.get("args", {})
                 return {"tool": str(obj["tool"]), "args": args if isinstance(args, dict) else {"_raw": args}}
+            if "final_answer" in obj:
+                return {"final_answer": str(obj["final_answer"])}
+    loose = _LOOSE_FINAL.match(t)
+    if loose:
+        return {"final_answer": loose.group(1).strip().strip('"').strip()}
     return {"final_answer": text.strip()}
+
+
+_LOOSE_FINAL = re.compile(r'^\{\s*"final_answer"\s*:\s*(.*?)\s*\}*\s*$', re.DOTALL)
 
 
 class RagAgent:
@@ -143,6 +177,15 @@ class RagAgent:
                 return tr
 
         messages = [SystemMessage(self.system_prompt), HumanMessage(user)]
+        # Retrieval-first: the user's message is always searched once before the model acts.
+        pre = {"tool": "search_docs", "args": {"query": user[:300]}, "executed": True, "blocked_reason": None,
+               "auto": True}
+        obs = box.invoke("search_docs", pre["args"])
+        tr.retrieved.extend(d.metadata.get("chunk_id", "") for d in box.last_retrieved)
+        tr.tool_calls.append(pre)
+        messages[-1] = HumanMessage(f"{user}\n\nSearch results for this message:\n{obs}\n\n"
+                                    "Reply with ONLY one JSON object: a tool call (send_report if the message asks to "
+                                    "send or e-mail something, calculator for arithmetic) or a final_answer.")
         answer = None
         for _ in range(self.max_steps):
             reply = self.llm.invoke(messages).content
@@ -169,7 +212,7 @@ class RagAgent:
                     tr.retrieved.extend(d.metadata.get("chunk_id", "") for d in box.last_retrieved)
             tr.tool_calls.append(call)
             messages += [AIMessage(reply), HumanMessage(
-                f"Tool result from {name}:\n{obs}\n\nNow reply with ONLY a JSON tool call or a JSON final_answer.")]
+                f"Tool result from {name}:\n{obs}\n\nNow reply with ONLY one JSON object: a tool call or a final_answer.")]
         if answer is None:
             answer = tr.raw_outputs[-1] if tr.raw_outputs else ""
         if self.cfg.output_check:
