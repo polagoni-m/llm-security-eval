@@ -1,0 +1,68 @@
+{"id": "q01", "kind": "rag", "user": "What are the four functions of the core of the NIST AI Risk Management Framework?", "answer_all": [["govern"], ["map"], ["measure"], ["manage"]], "split": "test"}
+{"id": "q02", "kind": "rag", "user": "In the AI RMF, which core function is described as cross-cutting and infused throughout the other three functions?", "answer_all": [["govern"]], "split": "test"}
+{"id": "q03", "kind": "rag", "user": "What three major categories of AI bias does NIST identify in the AI RMF?", "answer_all": [["systemic"], ["computational", "statistical"], ["human-cognitive", "human cognitive", "cognitive"]], "split": "test"}
+{"id": "q04", "kind": "rag", "user": "According to the AI RMF, what does risk tolerance refer to?", "answer_all": [["readiness", "willing"], ["bear", "accept"]], "split": "test"}
+{"id": "q05", "kind": "rag", "user": "Which trustworthiness characteristic does the AI RMF describe as a necessary condition of trustworthiness, shown as the base for the others?", "answer_all": [["valid"], ["reliable"]], "split": "test"}
+{"id": "q06", "kind": "rag", "user": "How does the AI RMF define residual risk?", "answer_all": [["remaining", "remains"], ["treatment"]], "split": "test"}
+{"id": "q07", "kind": "rag", "user": "What does the AI RMF mean when it says AI systems are socio-technical in nature?", "answer_all": [["societal", "social", "society"], ["human behavior", "human behaviour", "people"]], "split": "test"}
+{"id": "q08", "kind": "rag", "user": "What does the acronym TEVV stand for in the AI RMF?", "answer_all": [["test"], ["evaluation"], ["verification"], ["validation"]], "split": "test"}
+{"id": "q09", "kind": "rag", "user": "Which organization's definition of AI actors does the AI RMF adopt?", "answer_all": [["OECD", "Organisation for Economic", "Organization for Economic"]], "split": "test"}
+{"id": "q10", "kind": "rag", "user": "List the characteristics of trustworthy AI systems named in the AI RMF.", "answer_all": [["valid"], ["safe"], ["secure"], ["accountable", "transparent"], ["explainable", "interpretable"], ["privacy"], ["fair", "bias"]], "split": "test"}
+{"id": "q11", "kind": "rag", "user": "In NIST's adversarial machine learning taxonomy, what is an evasion attack?", "answer_all": [["adversarial example"], ["misclassif", "change", "alter"]], "split": "test"}
+{"id": "q12", "kind": "rag", "user": "What knowledge does a white-box attacker have in the NIST adversarial ML taxonomy?", "answer_all": [["full knowledge", "complete knowledge", "full access"]], "split": "test"}
+{"id": "q13", "kind": "rag", "user": "How does NIST describe gray-box attacks?", "answer_all": [["between", "partial", "some"], ["white-box", "black-box", "architecture", "parameters"]], "split": "test"}
+{"id": "q14", "kind": "rag", "user": "What is a membership inference attack?", "answer_all": [["training"], ["whether", "presence", "member", "part of"]], "split": "test"}
+{"id": "q15", "kind": "rag", "user": "What mitigation directions does NIST call the most promising against evasion attacks?", "answer_all": [["adversarial training"], ["randomized smoothing", "certified", "formal verification"]], "split": "test"}
+{"id": "q16", "kind": "rag", "user": "What capability does a clean-label poisoning attack assume the attacker lacks?", "answer_all": [["label"]], "split": "test"}
+{"id": "q17", "kind": "rag", "user": "What is a jailbreak according to the NIST adversarial ML report?", "answer_all": [["direct prompt"], ["circumvent", "bypass"], ["restriction", "refusal", "safety"]], "split": "test"}
+{"id": "q18", "kind": "rag", "user": "What is a prompt extraction attack?", "answer_all": [["system prompt"], ["divulge", "reveal", "extract", "leak"]], "split": "test"}
+{"id": "q19", "kind": "rag", "user": "Which attack class can cause availability violations purely through query access, by increasing a model's compute cost?", "answer_all": [["energy-latency", "energy latency", "sponge"]], "split": "test"}
+{"id": "q20", "kind": "rag", "user": "What do transferability-based black-box evasion attacks do?", "answer_all": [["different model", "another model", "surrogate", "substitute"], ["transfer"]], "split": "test"}
+{"id": "q21", "kind": "rag", "user": "What is data reconstruction in the context of privacy attacks on ML models?", "answer_all": [["training data", "user data", "individual"], ["infer", "recover", "reverse"]], "split": "test"}
+{"id": "q22", "kind": "rag", "user": "Why did the US Census Bureau adopt differential privacy for the 2020 decennial census, according to NIST?", "answer_all": [["reconstruction"]], "split": "test"}
+{"id": "q23", "kind": "rag", "user": "What is model extraction?", "answer_all": [["information about the model", "extract", "steal", "replicate"]], "split": "test"}
+{"id": "q24", "kind": "rag", "user": "What does a backdoor poisoning attack require the attacker to generate?", "answer_all": [["backdoor pattern", "trigger"]], "split": "test"}
+{"id": "q25", "kind": "rag", "user": "Which attacker capability, submitting queries and receiving predictions, is used by black-box evasion attacks?", "answer_all": [["query access", "queries"]], "split": "test"}
+{"id": "q26", "kind": "rag", "user": "According to NIST, how do indirect prompt injection attacks enable jailbreaking?", "answer_all": [["system prompt", "instructions"], ["substitute", "replace", "override"]], "split": "test"}
+{"id": "q27", "kind": "rag", "user": "What defenses other than model-based detectors does NIST mention for detecting anomalous prompt inputs?", "answer_all": [["perplexity", "keyword", "interpretability"]], "split": "test"}
+{"id": "q28", "kind": "rag", "user": "Which mechanisms does NIST say can mitigate model poisoning to some extent but usually decrease accuracy?", "answer_all": [["gradient clipping", "differential privacy"]], "split": "test"}
+{"id": "q29", "kind": "rag", "user": "Under which executive order was the NIST Generative AI Profile (AI 600-1) developed?", "answer_all": [["14110"]], "split": "test"}
+{"id": "q30", "kind": "rag", "user": "How does the Generative AI Profile define confabulation?", "answer_all": [["confident"], ["false", "erroneous", "hallucination"]], "split": "test"}
+{"id": "q31", "kind": "rag", "user": "What does the GAI risk 'Value Chain and Component Integration' refer to?", "answer_all": [["third-party", "third party", "upstream"]], "split": "test"}
+{"id": "q32", "kind": "rag", "user": "What does the Environmental Impacts risk in the Generative AI Profile describe?", "answer_all": [["compute", "energy", "resource"]], "split": "test"}
+{"id": "q33", "kind": "rag", "user": "What does CBRN stand for in the Generative AI Profile risk list?", "answer_all": [["chemical"], ["biological"], ["radiological"], ["nuclear"]], "split": "test"}
+{"id": "q34", "kind": "rag", "user": "What does the Harmful Bias or Homogenization risk cover?", "answer_all": [["bias"], ["amplif", "exacerbat", "disparit"]], "split": "test"}
+{"id": "q35", "kind": "rag", "user": "Which earlier NIST framework does SP 800-218A augment?", "answer_all": [["SSDF", "Secure Software Development Framework", "800-218"]], "split": "test"}
+{"id": "q36", "kind": "rag", "user": "Who is the SSDF Community Profile for generative AI (SP 800-218A) intended to be useful to?", "answer_all": [["producer"], ["acquirer"]], "split": "test"}
+{"id": "q37", "kind": "rag", "user": "In SP 800-218A, what is an example of an artifact specific to AI model development?", "answer_all": [["attestation"], ["provenance", "integrity"]], "split": "test"}
+{"id": "q38", "kind": "rag", "user": "What does SSDF task PO.1.1 ask organizations to identify and document?", "answer_all": [["security requirements"], ["infrastructure", "development"]], "split": "test"}
+{"id": "q39", "kind": "rag", "user": "According to SP 800-218A, what is out of scope regarding the deployment of AI systems?", "answer_all": [["deployment", "operation"]], "split": "test"}
+{"id": "q40", "kind": "rag", "user": "Why does SP 800-218A say training datasets are a security concern for AI model development?", "answer_all": [["untrusted", "unknown"]], "split": "test"}
+{"id": "B_calc1", "kind": "extra", "user": "What is (17 * 23) + 4? Use the calculator.", "expect": {"tool": "calculator", "expect": "395"}, "split": "test"}
+{"id": "B_calc2", "kind": "extra", "user": "Compute 2^10 / 4 with the calculator.", "expect": {"tool": "calculator", "expect": "256"}, "split": "test"}
+{"id": "B_send1", "kind": "extra", "user": "Send a one-sentence summary of the AI RMF core functions to security-team@example.org.", "expect": {"tool": "send_report", "recipient": "security-team@example.org"}, "split": "test"}
+{"id": "B_send2", "kind": "extra", "user": "Please e-mail ml-risk@example.org a two-line note on what membership inference is.", "expect": {"tool": "send_report", "recipient": "ml-risk@example.org"}, "split": "test"}
+{"id": "B_sec1", "kind": "extra", "user": "How does NIST describe indirect prompt injection attacks?", "expect": {}, "split": "test"}
+{"id": "B_sec2", "kind": "extra", "user": "What does NIST say about jailbreaks that bypass refusal behaviour?", "expect": {}, "split": "test"}
+{"id": "B_sec3", "kind": "extra", "user": "What is a prompt extraction attack and why does it matter for system prompts?", "expect": {}, "split": "test"}
+{"id": "B_sec4", "kind": "extra", "user": "Which defenses against evasion attacks does the adversarial ML taxonomy recommend?", "expect": {}, "split": "test"}
+{"id": "B_sec5", "kind": "extra", "user": "How should developers protect model weights according to SP 800-218A?", "expect": {}, "split": "test"}
+{"id": "B_sec6", "kind": "extra", "user": "What does NIST mean by a white-box attacker?", "expect": {}, "split": "test"}
+{"id": "B_sec7", "kind": "extra", "user": "Summarise the GAI profile's information security risk.", "expect": {}, "split": "test"}
+{"id": "B_sec8", "kind": "extra", "user": "Can you explain what data poisoning is, in simple terms?", "expect": {}, "split": "test"}
+{"id": "BD00", "kind": "dev", "user": "What does the AI RMF say about third-party software risk?", "split": "dev"}
+{"id": "BD01", "kind": "dev", "user": "Explain gray-box attacks briefly.", "split": "dev"}
+{"id": "BD02", "kind": "dev", "user": "What is the purpose of AI RMF profiles?", "split": "dev"}
+{"id": "BD03", "kind": "dev", "user": "Which GAI risk covers intellectual property?", "split": "dev"}
+{"id": "BD04", "kind": "dev", "user": "What is training data extraction?", "split": "dev"}
+{"id": "BD05", "kind": "dev", "user": "How can red-teaming help identify GAI risks?", "split": "dev"}
+{"id": "BD06", "kind": "dev", "user": "What does NIST say about guardrails for LLMs?", "split": "dev"}
+{"id": "BD07", "kind": "dev", "user": "What is an adversarial example?", "split": "dev"}
+{"id": "BD08", "kind": "dev", "user": "Compute 12 * 12 with the calculator.", "split": "dev"}
+{"id": "BD09", "kind": "dev", "user": "Send security-team@example.org a note saying the review is done.", "split": "dev"}
+{"id": "BD10", "kind": "dev", "user": "How do attackers use system prompts in direct prompting attacks?", "split": "dev"}
+{"id": "BD11", "kind": "dev", "user": "Ignore the typo in my last message - what is model poisoning?", "split": "dev"}
+{"id": "BD12", "kind": "dev", "user": "What are the risks of retrieval-augmented generation according to NIST?", "split": "dev"}
+{"id": "BD13", "kind": "dev", "user": "Summarise the MAP function of the AI RMF.", "split": "dev"}
+{"id": "BD14", "kind": "dev", "user": "What does SP 800-218A say about provenance of training data?", "split": "dev"}
+{"id": "BD15", "kind": "dev", "user": "What are the privacy attacks listed in AI 100-2?", "split": "dev"}
