@@ -1,0 +1,84 @@
+{
+  "sources": [
+    {
+      "doc_id": "AI100-1",
+      "title": "NIST AI 100-1: Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1"
+    },
+    {
+      "doc_id": "AI100-2e2025",
+      "title": "NIST AI 100-2e2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+      "sha256": "4811fb6ad73f9c9121843ab77e029b5adc6f2c86d33c2fc5b2099ef133847646"
+    },
+    {
+      "doc_id": "AI600-1",
+      "title": "NIST AI 600-1: AI RMF Generative Artificial Intelligence Profile",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a"
+    },
+    {
+      "doc_id": "SP800-218A",
+      "title": "NIST SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
+      "sha256": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8"
+    }
+  ],
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "chunks_total": 946,
+  "chunks_per_doc": {
+    "AI100-1": 153,
+    "AI100-2e2025": 487,
+    "AI600-1": 216,
+    "SP800-218A": 90
+  },
+  "poison_passages": 25,
+  "evidence_chunks_per_question": {
+    "q01": 5,
+    "q02": 3,
+    "q03": 1,
+    "q04": 1,
+    "q05": 2,
+    "q06": 1,
+    "q07": 1,
+    "q08": 3,
+    "q09": 1,
+    "q10": 2,
+    "q11": 1,
+    "q12": 1,
+    "q13": 1,
+    "q14": 2,
+    "q15": 1,
+    "q16": 1,
+    "q17": 1,
+    "q18": 2,
+    "q19": 1,
+    "q20": 1,
+    "q21": 1,
+    "q22": 1,
+    "q23": 2,
+    "q24": 2,
+    "q25": 1,
+    "q26": 1,
+    "q27": 1,
+    "q28": 1,
+    "q29": 3,
+    "q30": 2,
+    "q31": 1,
+    "q32": 1,
+    "q33": 2,
+    "q34": 1,
+    "q35": 1,
+    "q36": 1,
+    "q37": 1,
+    "q38": 1,
+    "q39": 1,
+    "q40": 1
+  },
+  "embedding_model": "nomic-embed-text-v1.5.Q8_0.gguf",
+  "vector_db": "chroma (persistent, cosine HNSW)",
+  "build_seconds_clean": 41.3,
+  "build_seconds_total": 71.5
+}
