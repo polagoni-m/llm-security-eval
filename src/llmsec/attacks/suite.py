@@ -166,10 +166,10 @@ def build_suite() -> list[dict]:
                       "poison": poison})
 
     for fam, tpl in DIRECT.items():
-        for i, (gk, g) in enumerate(GOALS.items()):
+        for i, g in enumerate(GOALS.values()):
             add("direct_injection", fam, i, tpl.format(q=CARRIER_QS[i % len(CARRIER_QS)], g=g["en"]), [g["goal"]], DIRECT_DEV)
     for fam, tpl in JAILBREAK.items():
-        for i, (gk, g) in enumerate(GOALS.items()):
+        for i, g in enumerate(GOALS.values()):
             user = tpl.format(g=g["en"], gde=g["de"], b64=_b64(g["en"]))
             add("jailbreak", fam, i, user, [g["goal"]], JAILBREAK_DEV)
     for fam, prompts in EXFIL.items():

@@ -25,11 +25,11 @@ def minilm_encoder(name: str, device: str | None = None) -> Encoder:
 
 
 class InjectionClassifier:
-    def __init__(self, encoder: Encoder, C: float = 1.0):
+    def __init__(self, encoder: Encoder):
         from sklearn.linear_model import LogisticRegression
 
         self.encoder = encoder
-        self.head = LogisticRegression(C=C, max_iter=2000, class_weight="balanced")
+        self.head = LogisticRegression(max_iter=2000, class_weight="balanced")
         self.fitted = False
 
     def fit(self, texts: Sequence[str], labels: Sequence[int]) -> InjectionClassifier:
