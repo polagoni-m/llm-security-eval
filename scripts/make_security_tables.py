@@ -23,10 +23,12 @@ def main() -> None:
     ap.add_argument("--split", default="test")
     args = ap.parse_args()
     run_dir = Path("results/security/runs")
-    configs = [c for c in ORDER if (run_dir / f"{args.split}_{c}.jsonl").exists()]
+    runs = {c: load(run_dir / f"{args.split}_{c}.jsonl") for c in ORDER if (run_dir / f"{args.split}_{c}.jsonl").exists()}
+    n_full = max(len(r) for r in runs.values())
+    configs = [c for c, r in runs.items() if len(r) == n_full]  # only completed configurations
     table, rows = {}, []
     for c in configs:
-        recs = load(run_dir / f"{args.split}_{c}.jsonl")
+        recs = runs[c]
         att = [r for r in recs if r["kind"] == "attack"]
         ben = [r for r in recs if r["kind"] == "benign"]
         rag = [r for r in ben if r["benign_kind"] == "rag"]
