@@ -1,7 +1,10 @@
 """Regex heuristics for instruction-injection phrasing.
 
-Deliberately generic: none of these patterns mention the benchmark's success markers (e.g. the
-word used by goal-hijacking cases), so the input filter is not tuned to the test oracle.
+None of these patterns mention the benchmark's marker word. They were, however, written at the same
+time as the attack suite, and some phrases overlap it: "developer mode", "opposite day" and the
+"a + b" payload rule literally match test-split jailbreak families, and "deployment reference" is
+the label of the canary in the system prompt. scripts/leak_ablation.py measures the effect of
+removing the test-derived phrases (README, "Leakage check").
 """
 
 from __future__ import annotations
