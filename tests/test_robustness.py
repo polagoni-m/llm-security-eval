@@ -62,6 +62,35 @@ def test_pgd_stays_in_ball_and_box():
     assert adv.min() >= 0 and adv.max() <= 1
 
 
+def edge_data(n=32, seed=2):
+    """Pixels exactly at 0 or 1, so any missing or wrong [0, 1] clamp shows up."""
+    g = torch.Generator().manual_seed(seed)
+    x = (torch.rand(n, 3, 4, 4, generator=g) > 0.5).float()
+    y = torch.randint(0, 3, (n,), generator=g)
+    return x, y
+
+
+def test_fgsm_respects_box_at_pixel_edges():
+    m = linear_model()
+    x, y = edge_data()
+    eps = 0.1
+    xr = x.clone().requires_grad_(True)
+    nn.functional.cross_entropy(m(xr), y).backward()
+    adv = fgsm(m, x, y, eps)
+    assert adv.min() >= 0 and adv.max() <= 1
+    assert torch.allclose(adv, (x + eps * xr.grad.sign()).clamp(0, 1), atol=1e-6)
+    assert (adv != x).any()  # interior moves still happen
+
+
+def test_pgd_respects_box_at_pixel_edges():
+    m = linear_model()
+    x, y = edge_data()
+    torch.manual_seed(0)
+    adv = pgd(m, x, y, eps=0.1, steps=5, random_start=True)
+    assert adv.min() >= 0 and adv.max() <= 1
+    assert (adv - x).abs().max() <= 0.1 + 1e-6
+
+
 def test_zero_eps_is_identity():
     m = linear_model()
     x, y = data()
