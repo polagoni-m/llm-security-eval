@@ -22,4 +22,6 @@ python scripts/run_security_eval.py --split dev --configs none,all
 python scripts/run_security_eval.py --split test --configs none,input,spotlight,tool,output,all
 python scripts/make_security_tables.py --split dev
 python scripts/make_security_tables.py --split test
+python scripts/run_fresh_heldout.py --configs none,all
+python scripts/leak_ablation.py
 python scripts/render_tables.py

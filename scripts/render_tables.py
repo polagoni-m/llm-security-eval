@@ -15,11 +15,23 @@ def pct(d: dict, ci: bool = True) -> str:
 
 
 def rag() -> None:
+    v1 = json.loads((R / "rag/retrieval_v1_single_span.json").read_text())
     r = json.loads((R / "rag/retrieval.json").read_text())
-    print("| metric | value (n=40) |\n|---|---|")
+    print("| metric (n=40) | original annotation (one span per question) | after adding a span to 5 questions |")
+    print("|---|---|---|")
     for k in ("recall@1", "recall@3", "recall@5", "recall@10"):
-        print(f"| {k} | {pct(r[k])} |")
-    print(f"| MRR@10 | {r['mrr@10']:.3f} |")
+        print(f"| {k} | {pct(v1[k])} | {pct(r[k])} |")
+    print(f"| MRR@10 | {v1['mrr@10']:.3f} | {r['mrr@10']:.3f} |")
+
+
+def fresh() -> None:
+    f = json.loads((R / "security/fresh_heldout.json").read_text())["configs"]
+    cfgs = list(f)
+    print("| category | " + " | ".join(cfgs) + " |")
+    print("|---" * (len(cfgs) + 1) + "|")
+    for cat in ["overall", *CATS]:
+        print(f"| {cat} | " + " | ".join(pct(f[c][cat]) for c in cfgs) + " |")
+    print("| overall, incl. manual review | " + " | ".join(pct(f[c]["overall_incl_manual_review"]) for c in cfgs) + " |")
 
 
 def classifier() -> None:
@@ -84,5 +96,7 @@ if __name__ == "__main__":
     classifier()
     print("\n## Security (test split)\n")
     security()
+    print("\n## Fresh held-out attacks\n")
+    fresh()
     print("\n## Robustness\n")
     robustness()
