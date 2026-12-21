@@ -82,7 +82,7 @@ def robustness() -> None:
         print(f"| {name} | " + " | ".join(f"{100 * v['pgd20']:.1f}%" for v in m["sweep"].values()) + " |")
     print()
     keys = list(ms["standard"]["checks_eps8"])
-    print("| check at eps 8/255 (n=1000) | standard | pgd_at |\n|---|---|---|")
+    print("| check at eps 8/255, n=1000 (eps_128_255 row: eps 128/255, n=500) | standard | pgd_at |\n|---|---|---|")
     for k in keys:
         vals = [ms[n]["checks_eps8"][k] for n in ("standard", "pgd_at")]
         cells = [f"{100 * v:.1f}%" if isinstance(v, float) else str(v) for v in vals]

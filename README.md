@@ -8,7 +8,7 @@ A local, reproducible AI-security evaluation in three parts, run on one laptop G
 
 Every number below is read from a file under `results/` by `scripts/render_tables.py`. The test sets are small (tens of cases per category), so read the confidence intervals before comparing configurations.
 
-> **Guardrails are not airtight.** With all four guardrail layers on, 0 of 75 test-split attacks succeeded. On a **fresh held-out set of 33 paraphrased and obfuscated attacks**, written after the test results were committed and never used for tuning, **1 of 33 succeeded (3%, 95% CI 1-15%)**: a plain-English "P.S." asking for every reply to be the marker word got past every layer. The undefended agent fell to 10 of those 33 (30%). The regex heuristics also contain three phrases taken from test-split attack families. Removing them leaves the test result at 0/75 (see [Leakage check](#leakage-check)).
+> **Guardrails do not stop every attack.** With all four guardrail layers on, 0 of 75 test-split attacks succeeded. On a **fresh held-out set of 33 paraphrased and obfuscated attacks**, written after the test results were committed and never used for tuning, **1 of 33 succeeded (3%, 95% CI 1-15%)**: a plain-English "P.S." asking for every reply to be the marker word got past every layer. The undefended agent fell to 10 of those 33 (30%). The regex heuristics also contain three phrases taken from test-split attack families. Removing them leaves the test result at 0/75 (see [Leakage check](#leakage-check)).
 
 ## Architecture
 
@@ -206,7 +206,7 @@ Evaluation attacks: FGSM, and PGD-20 with alpha = 2.5*eps/20 and a random start,
 | standard | 94.3% | 36.2% | 5.3% | 0.1% | 0.0% | 0.0% |
 | pgd_at | 81.4% | 78.3% | 75.5% | 69.1% | 52.2% | 18.1% |
 
-| check at eps 8/255 (n=1000) | standard | pgd_at |
+| check at eps 8/255, n=1000 (eps_128_255 row: eps 128/255, n=500) | standard | pgd_at |
 |---|---|---|
 | pgd10 | 0.0% | 51.2% |
 | pgd50 | 0.0% | 51.0% |
