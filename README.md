@@ -245,6 +245,10 @@ Evaluation attacks: FGSM, and PGD-20 with alpha = 2.5*eps/20 and a random start,
 - **Robustness evaluation** uses FGSM and PGD, plus a torchattacks cross-check and transfer attacks. Stronger ensembles (AutoAttack) were not run, so robust accuracy is an upper bound. The adversarial-training budget (30 epochs) is far below published recipes, so absolute numbers are below the literature's.
 - Everything was run locally on one laptop GPU. Latency figures are for that machine only.
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline diagram, equations, design choices, limits, and the script and file behind each headline number.
+
 ## Licences and sources
 
 | item | licence / status | source |
