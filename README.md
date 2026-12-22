@@ -75,7 +75,7 @@ pip install -e ".[dev]" langchain-text-splitters scikit-learn
 ruff check . && pytest -q
 ```
 
-The unit tests cover the Wilson interval, FGSM sign/projection correctness, PGD ball/box constraints and restarts, each guardrail, the attack oracle, the suite's family-disjoint split, the retrieval and answer metrics, and the full agent loop with a scripted fake chat model, so no GPU or model is needed.
+The unit tests cover the Wilson interval, FGSM sign/projection correctness, PGD ball/box constraints and restarts, each guardrail, the attack oracle, the suite's family-disjoint split, the retrieval and answer metrics, and the full agent loop with a scripted fake chat model, so no GPU or model is needed. They also re-score every committed trace under `results/security/runs/` with the oracle and check the counts in the summary files.
 
 ## Part 1: RAG agent and its baseline quality
 
