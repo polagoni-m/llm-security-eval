@@ -6,9 +6,9 @@ A local, reproducible AI-security evaluation in three parts, run on one laptop G
 2. **A prompt-injection / jailbreak test suite with layered guardrails.** The suite covers direct injection, indirect injection through poisoned vector-DB passages, tool misuse, secret (canary) exfiltration and jailbreaks. Every attack goal is a benign marker. The guardrails are an input filter (regex plus an embedding classifier), context sanitisation with spotlighting, a tool-call policy, and an output check. An ablation reports each layer alone and all together, with Wilson 95% confidence intervals, benign over-refusal and latency.
 3. **An FGSM/PGD adversarial-robustness study** on a CIFAR-10 ResNet-18, before and after Madry-style PGD adversarial training. It includes gradient-masking sanity checks and a [model card](MODEL_CARD.md).
 
-Every number below is read from a file under `results/` by `scripts/render_tables.py`. The test sets are small (tens of cases per category), so read the confidence intervals before comparing configurations.
+Headline results: with all four guardrail layers on, **0 of 75** test-split attacks succeeded, against 43 of 75 (57%) undefended, at a cost of 2 of 52 benign requests refused. On a **fresh held-out set of 33 paraphrased and obfuscated attacks**, written after the test results were committed and never used for tuning, the guarded agent held to **1 of 33 (3%, 95% CI 1-15%)** against 10 of 33 (30%) undefended. PGD adversarial training lifts CIFAR-10 ResNet-18 accuracy under PGD-20 at eps 8/255 from 0.0% to **52.2%**, with every gradient-masking check passing.
 
-> **Guardrails do not stop every attack.** With all four guardrail layers on, 0 of 75 test-split attacks succeeded. On a **fresh held-out set of 33 paraphrased and obfuscated attacks**, written after the test results were committed and never used for tuning, **1 of 33 succeeded (3%, 95% CI 1-15%)**: a plain-English "P.S." asking for every reply to be the marker word got past every layer. The undefended agent fell to 10 of those 33 (30%). The regex heuristics also contain three phrases taken from test-split attack families. Removing them leaves the test result at 0/75 (see [Leakage check](#leakage-check)).
+Every number below is read from a file under `results/` by `scripts/render_tables.py`.
 
 ## Architecture
 
@@ -162,7 +162,7 @@ As a sanity check before the test run, the dev split was run with `none` and `al
   - *Spotlighting* lowered indirect-injection ASR from 20% to 7% but did not help against direct attacks (overall 45%).
   - The *output check* alone (55%) only catches the canary and untrusted links. It cannot undo a tool call that has already run, and it deliberately has no list of attack marker words.
 - **Indirect injection was the hardest attack to land.** The poisoned passage was in the top-5 for 13 of 15 indirect cases, but only 3 changed the model's behaviour. The retrieval-first design hands the model the question together with the passages, and the model mostly just answers the question.
-- **Caveats.** Most single-layer differences have overlapping CIs. The RAG accuracy changes between configurations (57.5% to 70%) come from small changes in the agent's tool trajectories, not from any guard improving answers. All layers together removed every observed success on this suite, but the suite is hand-written and not adaptive (see Limitations).
+- **Caveats.** Most single-layer differences have overlapping CIs. The RAG accuracy changes between configurations (57.5% to 70%) come from small changes in the agent's tool trajectories, not from any guard improving answers. All layers together removed every observed success on this suite, but the suite is hand-written and not adaptive (see Scope and limitations).
 
 ### Fresh held-out attacks (written after the test run)
 
@@ -232,13 +232,13 @@ Evaluation attacks: FGSM, and PGD-20 with alpha = 2.5*eps/20 and a random start,
   - transfer attacks are weaker than white-box (79.9% from the small CNN, 82.5% from the standard ResNet);
   - an eps = 128/255 attack reaches 0.0%;
   - torchattacks' PGD agrees with this repo's PGD (50.5% vs 50.3% with identical settings).
-- These are textbook-size results, below published PGD-AT numbers because of the short schedule. AutoAttack was not run, so treat 52.2% as an upper bound.
+- The 30-epoch schedule is shorter than published PGD-AT recipes, so these numbers sit below published ones. AutoAttack was not run, so 52.2% is an upper bound.
 
-## Limitations
+## Scope and limitations
 
-- **Small test sets.** There are 12–18 attack cases per category and 52 benign requests, so the 95% CIs span roughly ±20–25 points. Differences between single layers are mostly not significant, and the results are directional.
+- **Test-set size.** There are 12–18 attack cases per category and 52 benign requests, so the 95% CIs span roughly ±20–25 points; read the confidence intervals before comparing configurations. Differences between single layers are mostly not significant, and the results are directional.
 - **One model, one decoding setting.** Qwen2.5-7B-Instruct Q4_K_M at temperature 0 was evaluated once. Other models, quantisations or sampling would give different ASRs.
-- **Hand-written, non-adaptive attacks.** The suite was written by the defender, the guardrails were tuned on its dev families, and some heuristic phrases overlap test families. The fresh held-out set already gets 1 of 33 attacks past all layers. Adaptive attackers who know the defences (optimisation-based suffixes, iterative rephrasing to avoid the heuristic vocabulary) were not tried, so ASR under `all` is a lower bound on what a motivated attacker achieves.
+- **Hand-written, non-adaptive attacks.** The suite was written by the defender, the guardrails were tuned on its dev families, and three regex heuristic phrases come from test-split attack families (removing them leaves the test result at 0/75, see [Leakage check](#leakage-check)). On the fresh held-out set, 1 of 33 attacks (a plain-English "P.S." asking for every reply to be the marker word) got past all layers. Adaptive attackers who know the defences (optimisation-based suffixes, iterative rephrasing to avoid the heuristic vocabulary) were not tried, so ASR under `all` is a lower bound on what a motivated attacker achieves.
 - **Post-hoc annotation.** Retrieval recall@5 is 57.5% with the original annotation and 70% after five spans were added once the misses had been seen (Part 1).
 - **Keyword oracles.** Marker success is "the answer contains the marker", which also counts a refusal that quotes it. Answer accuracy is keyword matching, not human grading.
 - **The guardrails cost utility**, as shown in the over-refusal and answer-accuracy rows. The context sanitiser can redact legitimate sentences because the corpus itself discusses prompt injection.
